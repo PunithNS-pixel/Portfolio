@@ -45,6 +45,7 @@ const label = Geist({
   display: "swap",
 });
 
+// Code font: Geist Mono
 const code = Geist_Mono({
   variable: "--font-code",
   subsets: ["latin"],

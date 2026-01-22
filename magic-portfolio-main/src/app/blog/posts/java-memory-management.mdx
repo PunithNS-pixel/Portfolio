@@ -1,0 +1,227 @@
+---
+title: "Deep Dive into Java Memory Management: Heap, Stack, and Garbage Collection"
+summary: "Understanding Java's memory architecture including Stack, Heap, Young Generation, and Garbage Collection mechanisms for efficient backend systems."
+publishedAt: "2026-01-05"
+tag: "Backend"
+---
+
+## Introduction
+
+Java abstracts memory handling, but understanding its internal structure is essential for writing efficient backend systems. The JVM divides memory into multiple regions, each serving specific purposes and managed through different mechanisms.
+
+## Stack Memory
+
+The Stack stores:
+- **Method calls** (execution context)
+- **Local variables** (primitive values and references)
+- **Thread-specific data**
+
+### Stack Characteristics:
+- **Thread-Safe**: Each thread has its own stack
+- **LIFO Structure**: Last In, First Out
+- **Automatic Cleanup**: Stack frames removed when methods finish
+- **Limited Size**: Stack overflow occurs if exceeded
+- **Fast Access**: Quick allocation and deallocation
+
+```
+Thread 1 Stack:      Thread 2 Stack:
+├─ main()           ├─ handler()
+├─ doWork()         ├─ process()
+└─ calculate()      └─ validate()
+```
+
+## Heap Memory
+
+The Heap stores:
+- **Objects** and their instance variables
+- **Array elements**
+- **Long-lived data**
+
+### Heap Characteristics:
+- **Shared Across Threads**: All threads access the same heap
+- **Dynamic Allocation**: Size grows as needed
+- **Managed by GC**: Garbage Collector reclaims unused memory
+- **Slower Access**: Compared to stack
+- **Larger Size**: Typically much larger than stack
+
+## Heap Divisions
+
+The Java Heap is subdivided into regions:
+
+### Young Generation
+- Where **newly created objects** are allocated
+- Further divided into:
+  - **Eden Space**: Where new objects are born
+  - **Survivor Spaces (S0 & S1)**: Where objects survive GC cycles
+
+### Old Generation
+- Stores **long-lived objects**
+- Objects promoted from Young Generation
+- Manages objects that survive multiple GC cycles
+
+### Metaspace
+- Stores **class metadata** and structure
+- JVM class information
+- Method definitions
+
+## Garbage Collection (GC)
+
+### Generational Principle
+
+The GC follows a key principle: **Most objects die young**.
+
+```
+Object Lifecycle:
+1. Created in Eden (Young Generation)
+2. First GC cycle: May be collected immediately
+3. Survive: Move to Survivor space
+4. Survive multiple cycles: Promoted to Old Generation
+5. Long-lived: Eventually garbage collected
+```
+
+### Types of Garbage Collection
+
+**Minor GC**:
+- Targets **Young Generation only**
+- Frequent and fast
+- Minimal impact on application
+
+**Major GC** (Full GC):
+- Targets **Old Generation**
+- Involves entire heap
+- Causes noticeable pauses
+- Should be minimized in production
+
+### GC Algorithms
+
+1. **G1GC** (Garbage First): Default in modern Java
+2. **Serial GC**: Single-threaded, for small applications
+3. **Parallel GC**: Multi-threaded collection
+4. **CMS GC**: Low-pause-time collection
+
+## Memory Flow Example
+
+```
+Object Creation:
+int age = 25;           // Stack
+Person person = new Person();  // Reference on Stack, Object on Heap
+
+Memory Layout:
+Stack:                          Heap:
+┌─────────────┐                ┌──────────┐
+│ age (25)    │                │ Person   │
+│ person ─────┼────────────────→ Object   │
+└─────────────┘                └──────────┘
+
+After method ends:
+- age & person removed from Stack
+- Person object still in Heap
+- Next GC cycle: Object removed if unreferenced
+```
+
+## Avoiding Memory Leaks
+
+### Common Memory Leak Patterns:
+
+1. **Holding References Too Long**
+```java
+// BAD: Holding old data
+static List<Object> cache = new ArrayList<>();
+public void addToCache(Object obj) {
+    cache.add(obj);  // Never removed!
+}
+
+// GOOD: Use bounded cache
+private LRUCache<String, Object> cache = new LRUCache<>(100);
+```
+
+2. **Unclosed Resources**
+```java
+// BAD: Resource leak
+FileInputStream fis = new FileInputStream("file.txt");
+// Exception occurs, file not closed
+
+// GOOD: Use try-with-resources
+try (FileInputStream fis = new FileInputStream("file.txt")) {
+    // Process file
+}
+```
+
+3. **Listener Memory Leaks**
+```java
+// BAD: Listener not removed
+component.addListener(this);
+// component lives longer than this object
+
+// GOOD: Remove listener
+component.removeListener(this);
+```
+
+## Memory Management Best Practices
+
+### 1. **Optimize Object Creation**
+```java
+// Avoid creating unnecessary objects
+// BAD
+for (int i = 0; i < 1000; i++) {
+    String str = new String("test");  // 1000 new objects
+}
+
+// GOOD
+String test = "test";
+for (int i = 0; i < 1000; i++) {
+    // Reuse the same string
+}
+```
+
+### 2. **Use Appropriate Data Structures**
+- ArrayList for random access
+- LinkedList for frequent insertions
+- HashMap for fast lookups
+- Choose wisely based on usage patterns
+
+### 3. **Monitor GC Pauses**
+```bash
+# Enable GC logging
+-Xloggc:gc.log
+-XX:+PrintGCDetails
+-XX:+PrintGCTimeStamps
+```
+
+### 4. **Set Appropriate Heap Size**
+```bash
+# Configure heap memory
+-Xms512m     # Initial heap size
+-Xmx2g       # Maximum heap size
+```
+
+## Performance Impact
+
+### Stack Benefits:
+✓ Fast allocation and deallocation  
+✓ No GC overhead  
+✓ Cache-friendly (better performance)  
+
+### Heap Considerations:
+✗ GC pauses affect response times  
+✗ Fragmentation over time  
+✗ Requires careful memory management  
+
+## Monitoring Tools
+
+1. **JVisualVM**: Real-time memory monitoring
+2. **JProfiler**: Detailed memory analysis
+3. **YourKit**: Advanced profiling
+4. **Eclipse MAT**: Heap dump analysis
+
+## Key Takeaways
+
+Understanding Java memory management enables developers to:
+
+✓ **Write Efficient Code**: Minimize GC pauses  
+✓ **Avoid Memory Leaks**: Proper resource management  
+✓ **Scale Applications**: Handle thousands of requests  
+✓ **Debug Issues**: Understand OutOfMemoryErrors  
+✓ **Optimize Performance**: Reduce GC overhead  
+
+In high-performance backend systems handling millions of requests, memory management directly translates to reliability and performance. Mastering these concepts is essential for professional backend development.

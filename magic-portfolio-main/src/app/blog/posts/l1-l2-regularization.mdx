@@ -1,0 +1,116 @@
+---
+title: "Understanding L1 and L2 Regularization in Machine Learning"
+summary: "Learn how L1 (Lasso) and L2 (Ridge) regularization prevent overfitting and improve model generalization in machine learning."
+publishedAt: "2026-01-20"
+tag: "Machine Learning"
+---
+
+## The Overfitting Problem
+
+Machine learning models often suffer from overfitting, where they perform exceptionally well on training data but poorly on unseen data. This occurs when a model memorizes noise in the training data rather than learning generalizable patterns.
+
+Regularization techniques help mitigate this critical issue by penalizing model complexity.
+
+## L1 Regularization (Lasso)
+
+L1 Regularization adds a penalty proportional to the **absolute value of weights**:
+
+```
+Loss = Original Loss + λ * Σ|weights|
+```
+
+### Key Characteristics:
+- Encourages **sparsity** in the model
+- Can reduce some weights **exactly to zero**
+- Effectively performs **automatic feature selection**
+- Useful when you suspect many features are irrelevant
+
+### Advantages:
+- Identifies which features matter most
+- Produces interpretable models
+- Reduces model complexity dramatically
+
+### Disadvantages:
+- Can be unstable when features are highly correlated
+- Slower convergence compared to L2
+
+## L2 Regularization (Ridge)
+
+L2 Regularization penalizes the **squared magnitude of weights**:
+
+```
+Loss = Original Loss + λ * Σ(weights²)
+```
+
+### L2 Key Characteristics:
+- Discourages **large weights** but doesn't eliminate them
+- Distributes penalty **evenly** across all features
+- Better for **correlated features**
+- Maintains all features in the model
+
+### Advantages:
+- More stable than L1
+- Better performance with correlated features
+- Smoother optimization surface
+
+### Disadvantages:
+- Does not perform feature selection
+- All features remain in the final model
+
+## L1 vs L2: When to Use Each
+
+| Aspect | L1 (Lasso) | L2 (Ridge) |
+|--------|-----------|-----------|
+| **Feature Selection** | Yes | No |
+| **Correlated Features** | Unstable | Stable |
+| **Interpretability** | High | Medium |
+| **Use Case** | Many irrelevant features | Few relevant features |
+
+## Elastic Net: The Best of Both
+
+Elastic Net combines both L1 and L2 penalties:
+
+```
+Loss = Original Loss + λ₁ * Σ|weights| + λ₂ * Σ(weights²)
+```
+
+This provides:
+- Feature selection capability (L1)
+- Stability with correlated features (L2)
+- Flexibility through two tuning parameters
+
+## Practical Implementation Impact
+
+Regularization directly impacts real-world deployment:
+
+1. **Prevents Overly Complex Models**: Simpler models are faster and use less memory
+2. **Improves Generalization**: Better performance on new, unseen data
+3. **Stabilizes Learning**: More consistent and reliable predictions
+4. **Reduces Overfitting Risk**: Critical for production systems
+
+## Hyperparameter Tuning (λ)
+
+The regularization strength `λ` controls the trade-off:
+
+- **λ = 0**: No regularization (risk of overfitting)
+- **λ too large**: Underfitting (model too simple)
+- **Optimal λ**: Found via cross-validation
+
+## Real-World Example
+
+Consider predicting house prices with 100 features. L1 regularization might discover that only 15 features are important:
+- Faster predictions
+- Easier to maintain
+- Better interpretability
+- Reduced computational cost
+
+## Conclusion
+
+Regularization is not just mathematical theory—it's a practical necessity for building robust machine learning systems:
+
+✓ Prevents models from memorizing training data  
+✓ Improves generalization to new data  
+✓ Balances model complexity with performance  
+✓ Critical for production-grade ML systems
+
+Understanding when and how to apply L1 and L2 regularization is essential for any machine learning engineer building scalable, reliable systems.

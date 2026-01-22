@@ -6,12 +6,12 @@ const person = {
   get name() {
     return `${this.firstName} ${this.lastName}`;
   },
-  role: "Aspiring SDE | Backend Developer | AI/ML & Data Science Enthusiast",
+  role: "Java Developer | Backend Systems & Data Structures",
 
-  email: "punithns26@gmail.com",
+  email: "punithsuresh679@gmail.com",
   location: "Asia/Kolkata", // IANA time zone identifier for India
   languages: ["English", "Kannada"], // optional: Leave the array empty if you don't want to display languages
-  avatar: "/images/avatar.jpeg",
+  avatar: "/images/image.png", // Add your profile photo here
 };
 
 const newsletter = {
@@ -19,8 +19,7 @@ const newsletter = {
   title: <>Subscribe to {person.firstName}'s Newsletter</>,
   description: (
     <>
-      I occasionally write about technology, AI/ML, and share thoughts on the intersection of
-      data science and software engineering.
+      I occasionally write about backend development, system design, and data structures.
     </>
   ),
 };
@@ -33,11 +32,11 @@ const social = [
     icon: "github",
     link: "https://github.com/PunithNS-pixel",
   },
-      {
-      name: "LinkedIn",
-      icon: "linkedin",
-      link: "https://www.linkedin.com/in/punith-n-s-7115b9341",
-    },
+  {
+    name: "LinkedIn",
+    icon: "linkedin",
+    link: "https://www.linkedin.com/in/punith-n-s-7115b9341",
+  },
   {
     name: "Email",
     icon: "email",
@@ -51,16 +50,16 @@ const home = {
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Building bridges between data and code</>,
+  headline: <>Backend Systems & Data Structures</>,
   featured: {
     display: true,
-    title: <>Featured Project <strong className="ml-4">BloodLink</strong></>,
-    href: "/work/bloodlink-platform",
+    title: <>Featured Project <strong className="ml-4">HoloCrypt</strong></>,
+    href: "/work/holocrypt",
   },
   subline: (
     <>
-      I'm Punith, a passionate aspiring software engineer from Karnataka, India, where I craft scalable
-      <br /> backend solutions and explore AI/ML technologies. After hours, I build innovative projects.
+      I'm a backend-focused developer with hands-on experience in Java, Python, and full-stack web fundamentals.
+      <br /> I focus on system design, data structures, and practical engineering solutions.
     </>
   ),
 };
@@ -86,7 +85,7 @@ const about = {
     title: "Introduction",
     description: (
       <>
-        Punith is a Karnataka-based aspiring software development engineer with a passion for turning real-world problems into practical, scalable digital solutions. His work spans backend development, data science, and full-stack web technologies, combining clean code with a user-centric approach. He is deeply interested in the intersection of software engineering and intelligent systems.
+        I'm a backend-focused developer with hands-on experience in Java, Python, and full-stack web fundamentals. My interests include backend architecture, system design, data structures, and applying machine learning to solve practical engineering problems. I'm passionate about building efficient, scalable systems.
       </>
     ),
   },
@@ -115,44 +114,38 @@ const about = {
     skills: [
       {
         title: "Programming Languages",
-        description: <>Proficient in Python, JavaScript, TypeScript, and Java. Building scalable applications with modern development practices.</>,
-        icons: ["python", "javascript", "java"],
-        // optional: leave the array empty if you don't want to display images
+        description: <>Java (OOP, Collections, Memory Management), Python (Core, Data Analysis), JavaScript (ES6)</>,
+        icons: ["java", "python", "javascript"],
         images: [],
       },
       {
-        title: "Backend Development",
-        description: <>Experience with Django, Flask, Spring Boot, and Node.js. Building robust APIs and server-side applications.</>,
-        icons: ["django", "flask"],
-        // optional: leave the array empty if you don't want to display images
+        title: "Web Technologies",
+        description: <>HTML5, CSS3, JavaScript fundamentals for building responsive and interactive web applications.</>,
+        icons: ["html5", "css3"],
         images: [],
       },
       {
-        title: "Frontend Development",
-        description: <>Modern web development with React, Next.js, HTML5, CSS3, and Tailwind CSS. Creating responsive and user-friendly interfaces.</>,
-        icons: [ "nextjs", "html5", "css3", "tailwindcss"],
-        // optional: leave the array empty if you don't want to display images
+        title: "Backend Fundamentals",
+        description: <>REST API Concepts, Backend architecture, server-side programming, and scalable application design.</>,
+        icons: ["java"],
         images: [],
       },
       {
-        title: "Databases & Cloud",
-        description: <>Experience with SQL and NoSQL databases including MySQL, PostgreSQL, MongoDB. Cloud platforms like AWS, Google Cloud, and Firebase.</>,
-        icons: ["mysql", "mongodb"],
-        // optional: leave the array empty if you don't want to display images
+        title: "Databases",
+        description: <>MongoDB & SQL (Basics), Database Management Systems, query optimization, and data modeling.</>,
+        icons: ["mongodb", "mysql"],
         images: [],
       },
       {
-        title: "Data Science & AI/ML",
-        description: <>Proficient in data science tools including TensorFlow, PyTorch, Pandas, NumPy, and Scikit-learn. Building intelligent systems and data-driven solutions.</>,
-        icons: ["tensorflow", "pytorch", "pandas", "numpy", "scikitlearn", "jupyter"],
-        // optional: leave the array empty if you don't want to display images
+        title: "Core CS Concepts",
+        description: <>Data Structures & Algorithms, Object-Oriented Programming, Operating System Basics, DBMS fundamentals.</>,
+        icons: ["java"],
         images: [],
       },
       {
         title: "Development Tools",
-        description: <>Expertise with Git, Docker, VS Code, PyCharm, IntelliJ IDEA, and other development tools. Following best practices in software development.</>,
-        icons: ["git", "vscode", "pycharm", "intellijidea"],
-        // optional: leave the array empty if you don't want to display images
+        description: <>Git & GitHub, VS Code, Linux / macOS, version control, and modern development workflows.</>,
+        icons: ["git", "vscode"],
         images: [],
       },
     ],
@@ -162,7 +155,7 @@ const about = {
 const blog = {
   path: "/blog",
   label: "Blog",
-  title: "Writing about AI/ML, tech, and data science...",
+  title: "Learning & Development",
   description: `Read what ${person.name} has been up to recently`,
   // Create new blog posts by adding a new .mdx file to app/blog/posts
   // All posts will be listed on the /blog route
@@ -172,8 +165,8 @@ const work = {
   path: "/work",
   label: "Work",
   title: `Projects – ${person.name}`,
-  description: `Design and dev projects by ${person.name}`,
-  // Create new project pages by adding a new .mdx file to app/blog/posts
+  description: `Backend and full-stack projects by ${person.name}`,
+  // Create new project pages by adding a new .mdx file to app/work/projects
   // All projects will be listed on the /home and /work routes
 };
 
@@ -181,46 +174,41 @@ const gallery = {
   path: "/gallery",
   label: "Gallery",
   title: `Project Gallery – ${person.name}`,
-  description: `A collection of my projects and work by ${person.name}`,
+  description: `A collection of my projects, travels, and experiences by ${person.name}`,
   images: [
     {
-      src: "/images/gallery/horizontal-1.jpg",
-      alt: "BloodLink Platform - Connecting blood banks and hospitals",
+      src: "/images/gallery/horizontal-1.JPG",
+      alt: "Temple Architecture - Traditional Indian Heritage",
       orientation: "horizontal",
     },
     {
       src: "/images/gallery/horizontal-2.jpg",
-      alt: "Green Building Hackathon - IoT cigarette collection system",
+      alt: "Cultural Heritage and Sacred Architecture",
       orientation: "horizontal",
     },
     {
       src: "/images/gallery/horizontal-3.jpg",
-      alt: "BGMI Vlog Site - Gaming content platform",
+      alt: "Architectural Beauty and Spirituality",
       orientation: "horizontal",
     },
     {
       src: "/images/gallery/horizontal-4.jpg",
-      alt: "Data Science and AI/ML Projects",
+      alt: "Heritage Sites and Cultural Landmarks",
       orientation: "horizontal",
     },
     {
-      src: "/images/gallery/vertical-1.jpg",
-      alt: "Backend Development with Python and Java",
+      src: "/images/gallery/horizontal-5.jpg",
+      alt: "Sacred Temple Complex and Traditional Design",
+      orientation: "horizontal",
+    },
+    {
+      src: "/images/gallery/vertical-1.JPG",
+      alt: "Majestic Temple Architecture",
       orientation: "vertical",
     },
     {
-      src: "/images/gallery/vertical-2.jpg",
-      alt: "Database Design and SQL Projects",
-      orientation: "vertical",
-    },
-    {
-      src: "/images/gallery/vertical-3.jpg",
-      alt: "Web Development with HTML, CSS, and Tailwind",
-      orientation: "vertical",
-    },
-    {
-      src: "/images/gallery/vertical-4.jpg",
-      alt: "Full-Stack Development Projects",
+      src: "/images/gallery/vertical-2.JPG",
+      alt: "Sacred Spaces and Devotional Architecture",
       orientation: "vertical",
     },
   ],

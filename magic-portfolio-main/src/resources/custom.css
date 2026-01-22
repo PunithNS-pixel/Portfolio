@@ -52,3 +52,165 @@
   --scheme-neutral-600-50: rgba(137,152,159,0.5);
   /*
 }*/
+
+/* Global font stacks using CSS variables provided by next/font via once-ui.config.js */
+:root {
+  --font-heading-fallback: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, 'JetBrains Mono', monospace;
+  --font-body-fallback: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace;
+  --font-label-fallback: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, 'JetBrains Mono', monospace;
+  --font-code-fallback: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace;
+}
+
+html, body {
+  font-family: var(--font-body), var(--font-body-fallback), ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 16px; /* base for rem calculations */
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings: Roboto Mono — use monospace headings for a strict, technical look */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), var(--font-heading-fallback), ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  margin: 0 0 0.5rem 0;
+  color: inherit;
+  letter-spacing: -0.03em;
+}
+
+h1 { font-size: 2.25rem; line-height: 1.05; font-weight: 700; }
+h2 { font-size: 1.75rem; line-height: 1.12; font-weight: 600; }
+h3 { font-size: 1.375rem; line-height: 1.2; font-weight: 600; }
+h4 { font-size: 1.125rem; line-height: 1.25; font-weight: 600; }
+h5 { font-size: 1rem; line-height: 1.3; font-weight: 500; }
+h6 { font-size: 0.875rem; line-height: 1.4; font-weight: 500; }
+
+/* Body copy uses JetBrains Mono for consistent monospace reading rhythm */
+p, li, blockquote, dd, dt, label, input, textarea, select {
+  font-family: var(--font-body), var(--font-body-fallback), ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+/* UI labels and smallcaps use Roboto Mono */
+.label, .ui-label, .small-label {
+  font-family: var(--font-label), var(--font-label-fallback), ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Buttons and interactive controls use JetBrains Mono semi-bold */
+button, .btn {
+  font-family: var(--font-body), var(--font-body-fallback), ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-weight: 600;
+  font-size: 0.9375rem; /* 15px */
+}
+
+/* Code & pre blocks use JetBrains Mono */
+code, kbd, pre, samp {
+  font-family: var(--font-code), var(--font-code-fallback), ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 400;
+  background: transparent;
+  tab-size: 4;
+}
+
+pre {
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.45;
+  overflow: auto;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+/* Utility classes (preserve existing mapping) */
+.poppins-regular {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.poppins-semibold {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.poppins-bold {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.space-mono-regular {
+  font-family: "Space Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.space-mono-bold {
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.space-mono-regular-italic {
+  font-family: "Space Mono", monospace;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.space-mono-bold-italic {
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.jetbrains-mono-regular {
+  font-family: "JetBrains Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.jetbrains-mono-light {
+  font-family: "JetBrains Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.jetbrains-mono-bold {
+  font-family: "JetBrains Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.roboto-mono-regular {
+  font-family: "Roboto Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.roboto-mono-medium {
+  font-family: "Roboto Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.roboto-mono-bold {
+  font-family: "Roboto Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* Small responsive tweaks */
+@media (max-width: 640px) {
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.375rem; }
+}

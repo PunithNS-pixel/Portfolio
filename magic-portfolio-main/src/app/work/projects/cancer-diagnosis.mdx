@@ -1,0 +1,148 @@
+---
+title: "Breast Cancer Diagnosis using Logistic Regression"
+publishedAt: "2024-09-10"
+summary: "Machine learning classification system that predicts tumor malignancy using logistic regression on the Breast Cancer Wisconsin dataset with interactive Streamlit interface."
+images:
+  - "/images/projects/project-07/pro7.png"
+  - "/images/projects/project-07/pro71.png"
+team:
+  - name: "Punith N S"
+    role: "ML Developer"
+    avatar: "/images/image.png"
+    linkedIn: "https://www.linkedin.com/in/punith-n-s"
+---
+
+## Overview
+
+A practical machine learning application that leverages logistic regression to classify breast tumors as benign or malignant. The system provides both real-time individual predictions through interactive sliders and batch processing capabilities via CSV upload for comprehensive analysis.
+
+## Project Vision
+
+To demonstrate production-ready ML deployment for healthcare applications, enabling early-stage cancer detection simulation and showcasing real-world machine learning implementation.
+
+## Key Features
+
+- **Logistic Regression Model**: Trained classification algorithm on Wisconsin Breast Cancer dataset
+- **Manual Feature Input**: Interactive sliders for real-time individual predictions
+- **CSV Batch Upload**: Process multiple records simultaneously for large-scale analysis
+- **Real-time Classification**: Instant benign/malignant predictions
+- **Interactive Streamlit UI**: User-friendly interface for non-technical users
+- **Model Transparency**: Feature importance and prediction confidence visualization
+
+## Technologies Used
+
+- **Python**: Core development language
+- **Scikit-learn**: Machine learning framework and model implementation
+- **Pandas**: Data manipulation and CSV processing
+- **NumPy**: Numerical computations
+- **Streamlit**: Interactive web interface
+- **Logistic Regression**: Binary classification algorithm
+
+## Model Specifications
+
+- **Dataset**: Breast Cancer Wisconsin (Diagnostic)
+- **Algorithm**: Logistic Regression
+- **Classification**: Binary (Benign vs. Malignant)
+- **Training Approach**: Supervised learning with train-test split
+- **Evaluation Metrics**: Accuracy, precision, recall, F1-score
+
+## Feature Set
+
+### Diagnostic Features (30 total)
+- **radius_mean**: Mean distance from center to points on perimeter
+- **texture_mean**: Standard deviation of gray-scale values
+- **perimeter_mean**: Mean size of core tumor
+- **area_mean**: Mean area of tumor
+- **smoothness_mean**: Mean local variation in radius lengths
+- **compactness_mean**: Mean perimeter² / area - 1.0
+- **concavity_mean**: Mean severity of concave portions
+- **concave_points_mean**: Mean number of concave portions
+- **symmetry_mean**: Mean asymmetry measurement
+- **fractal_dimension_mean**: Mean fractal dimension approximation
+
+Plus texture, area, smoothness, compactness, concavity, concave points, symmetry, and fractal dimension statistics (standard error and worst values).
+
+## Model Pipeline
+
+1. **Data Loading**: Wisconsin Breast Cancer dataset preparation
+2. **Feature Scaling**: Standardization using StandardScaler
+3. **Train-Test Split**: 80-20 split for training and validation
+4. **Model Training**: Logistic Regression implementation
+5. **Performance Evaluation**: Accuracy and classification metrics
+6. **Prediction Interface**: Real-time and batch prediction capabilities
+
+## Prediction Interface
+
+### Individual Prediction Mode
+- Interactive sliders for each diagnostic feature
+- Real-time prediction as values are adjusted
+- Confidence score display
+- Instant classification output (Benign/Malignant)
+
+### Batch Prediction Mode
+- CSV file upload functionality
+- Multi-record processing
+- Result export capabilities
+- Performance summary statistics
+
+## Model Performance
+
+- High accuracy on validation dataset
+- Well-calibrated probability predictions
+- Effective feature importance identification
+- Robust generalization to new data
+
+## Key Components
+
+- Data preprocessing and standardization
+- Logistic Regression classifier
+- Feature input validation system
+- CSV batch processing engine
+- Result visualization dashboard
+- Prediction confidence indicators
+
+## Use Cases
+
+- **Clinical Support**: Assist medical professionals in analysis
+- **Educational Tool**: Teach ML classification concepts
+- **Research Application**: Explore tumor diagnosis prediction
+- **Healthcare AI Demo**: Showcase ML in medical applications
+- **Batch Analysis**: Process multiple patient records efficiently
+- **Model Benchmarking**: Compare classification approaches
+
+## Key Benefits
+
+- **Practical Healthcare AI**: Real-world ML application
+- **Early Detection Support**: Simulation for early diagnosis
+- **User-Friendly Interface**: Non-technical users can operate system
+- **Scalable Processing**: Handle individual and batch predictions
+- **Transparent Model**: Understand prediction drivers
+- **Production-Ready**: Demonstrates deployment-ready ML system
+
+## Challenges and Learnings
+
+Building this project taught me:
+- Binary classification problem implementation
+- Medical data handling and preprocessing
+- Feature scaling for model stability
+- Train-test split validation strategy
+- Interactive model deployment
+- Healthcare AI considerations and ethics
+- Balancing model accuracy with interpretability
+- Batch processing for real-world scenarios
+
+## Impact
+
+Demonstrates practical healthcare AI implementation, showing how machine learning can support medical diagnosis and enabling exploration of ML deployment in critical applications.
+
+## Performance Metrics
+
+- **Accuracy**: High classification accuracy on test set
+- **Precision**: Minimizes false positives
+- **Recall**: Detects malignant cases effectively
+- **F1-Score**: Balanced performance metric
+- **ROC-AUC**: Strong discriminative ability
+
+## GitHub Repository
+
+[View on GitHub](https://github.com/PunithNS-pixel/cancer-predictor)
